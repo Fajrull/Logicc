@@ -1,14 +1,18 @@
 function maskEmail(email) {
-  const [name, domain] = email.split("@");
-  const dotIndex = name.lastIndexOf(".");
+  const [username, domain] = email.split("@");
 
-  if (dotIndex !== -1) {
-    const visiblePart = name.slice(0, dotIndex);
-    return `${visiblePart}****@${domain}`;
+  let visiblePart = "";
+  let maskedPart = "";
+
+  if (username.includes(".")) {
+    visiblePart = username.split(".")[0].substring(0, 4);
+    maskedPart = "****";
   } else {
-    const visiblePart = name.charAt(0);
-    return `${visiblePart}***@${domain}`;
+    visiblePart = username.charAt(0);
+    maskedPart = "*".repeat(username.length - 1);
   }
+
+  return `${visiblePart}${maskedPart}@${domain}`;
 }
 
 // Test case
